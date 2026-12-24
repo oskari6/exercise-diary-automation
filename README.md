@@ -30,7 +30,7 @@
 - (app) apple developer license to get the built app (100€)
 - .bat file for windows can be used to invoke bash script inside wsl:
   @echo off
-  wsl -d Ubuntu bash -lc "cd /home/user1/training-diary && ./run.sh"
+  wsl -d Ubuntu bash -lc "cd /home/oskari/training-diary && ./run.sh"
   pause
 - excel sheet for the data and formats. example: exercise_data - Copy.xlsm
 - shoe distance tracking with custom script

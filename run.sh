@@ -3,7 +3,7 @@
 set -euo pipefail
 
 LOG_FILE="./logs/training_data.log"
-EXCEL_FILE="./host_excel/exercise_data.xlsm"     # Shared via volume from Windows host
+EXCEL_FILE="/mnt/c/Users/HP/OneDrive - University of Helsinki/excel/exercise_data.xlsm" # Shared via volume from Windows host
 BACKUP_DIR="./backups"
 TMP_RESTORE="./backups/tmp_restore.rdb"
 DUMP_FILE="redis-server:/data/dump.rdb"
@@ -55,5 +55,5 @@ echo "$(date +"%F %T") Finished." >> "$LOG_FILE"
 
 # Optionally open the Excel file in Windows (when running via WSL)
 if grep -qi microsoft /proc/version; then
-  cmd.exe /C start "" "C:\\Users\\OskariSulkakoski\\OneDrive - Intragen\\excel\\exercise_data.xlsm\""
+  cmd.exe /C start "" "C:\\Users\\HP\\OneDrive - University of Helsinki\\excel\\exercise_data.xlsm\""
 fi

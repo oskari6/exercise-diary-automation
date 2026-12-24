@@ -2,12 +2,12 @@ import xlwings as xw
 
 def extract_and_move_values(ws):
     source_range = ws.range("L2:L368")
-    target_range = ws.range("AA2:AA7") # shoe format result column
+    target_range = ws.range("AE2:AE5") # shoe format result column
 
     for cell in target_range:
         cell.value = 0
 
-    letter_to_target = {letter.value.strip() : letter.offset(0,2) for letter in ws.range("Y2:Y7")}
+    letter_to_target = {letter.value.strip() : letter.offset(0,2) for letter in ws.range("AC2:AC5")}
     
     for cell in source_range:
         cell_value = cell.value
@@ -29,6 +29,6 @@ def extract_and_move_values(ws):
                 print(f"Skipping invalid format in cell {cell.address}:{cell.value}")
 
 if __name__ == "__main__":
-    wb = xw.Book(r"C:\Users\OskariSulkakoski\OneDrive - Intragen\excel\exercise_data.xlsm")
-    ws = wb.sheets["2025"]
+    wb = xw.Book(r"C:\Users\HP\OneDrive - University of Helsinki\excel\exercise_data.xlsm")
+    ws = wb.sheets["2027"]
     extract_and_move_values(ws)

@@ -241,7 +241,7 @@ def save_to_redis(training_data):
     log(f"{rows} row(s) inserted to redis.")
 
 def insert_data():
-    xlsm_file = "host_excel/exercise_data.xlsm"
+    xlsm_file = "/excel/exercise_data.xlsm"
     book = load_workbook(xlsm_file, keep_vba=True)
 
     any_appended = False
@@ -249,8 +249,11 @@ def insert_data():
     for redis_key in redis_client.scan_iter("exercise:*"):
         year = redis_key.split(":")[1]
 
+        if str(year) not in book.sheetnames:
+            print(f"Skipping {redis_key}: worksheet {year} does not exist.")
+            continue
         sheet = book[str(year)]
-
+        
         workbook_exercise_ids = set(
             row[0] for row in sheet.iter_rows(min_row=2, values_only=True) if row[0]
         )

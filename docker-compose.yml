@@ -21,7 +21,7 @@ services:
       - AWS_DEFAULT_REGION
     volumes:
       - .:/app
-      - "/mnt/c/Users/OskariSulkakoski/OneDrive - Intragen/excel:/app/host_excel"
+      - "/mnt/c/Users/HP/OneDrive - University of Helsinki/excel/exercise_data.xlsm:/excel/exercise_data.xlsm"
 
 volumes:
   redis-data:
